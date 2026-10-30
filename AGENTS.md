@@ -101,7 +101,7 @@ While paused, `Session.tsx` clears the time-limit `setTimeout` and snapshots rem
 
 **Changeover delay fields on `BaseConfig`** (session-wide, defaulted by `normalizeConfig`):
 - `changeoverDelayEnabled?: boolean` — default `false`.
-- `changeoverDelayMs?: number` — default `1000`.
+- `changeoverDelayMs?: number` — default `1000`. Stored and evaluated in milliseconds so `Date.now()` arithmetic stays unit-free, but the Configuration editor and the Analytics "Delay Window" tile present it in **seconds**. Convert at the display boundary only; never change the stored unit.
 - `handleInputActivation` is the single path for screen and physical inputs. Every activation updates the input timestamp used to test whether other inputs have been quiet for the configured delay.
 - An earned reinforcer inside the delay window is banked in `pendingRewards`; the reward schedule still advances. It pays on the next activation of the same input after the window clears, never on a timer or through another input.
 - At most one reinforcer pays per response. If paying a banked reinforcer overlaps a newly earned one, the newly earned reinforcer remains banked.

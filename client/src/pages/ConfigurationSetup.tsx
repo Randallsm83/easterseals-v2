@@ -61,6 +61,47 @@ function DollarInput({
   );
 }
 
+// Seconds input helper — displays seconds, stores milliseconds
+function SecondsInput({
+  value,
+  onChange,
+  id,
+  minSeconds = 0.1,
+}: {
+  value: number; // milliseconds
+  onChange: (ms: number) => void;
+  id?: string;
+  minSeconds?: number;
+}) {
+  const [display, setDisplay] = useState(String(value / 1000));
+
+  const handleBlur = () => {
+    const parsed = parseFloat(display);
+    if (!isNaN(parsed)) {
+      const ms = Math.max(Math.round(minSeconds * 1000), Math.round(parsed * 1000));
+      onChange(ms);
+      setDisplay(String(ms / 1000));
+    } else {
+      setDisplay(String(value / 1000));
+    }
+  };
+
+  return (
+    <div className="relative">
+      <Input
+        id={id}
+        type="text"
+        inputMode="decimal"
+        value={display}
+        onChange={(e) => setDisplay(e.target.value)}
+        onBlur={handleBlur}
+        className="pr-8"
+      />
+      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">s</span>
+    </div>
+  );
+}
+
 function PointScheduleEditor({
   averageInterval,
   intervals,
@@ -608,19 +649,11 @@ export function ConfigurationSetup() {
               {formData.changeoverDelayEnabled && (
                 <div className="pl-6 space-y-4 border-l-2 border-primary/30">
                   <div className="space-y-2 max-w-xs">
-                    <Label htmlFor="changeoverDelayMs">Changeover delay (milliseconds)</Label>
-                    <Input
-                      id="changeoverDelayMs"
-                      type="number"
-                      min="1"
-                      step="50"
+                    <Label htmlFor="changeoverDelaySeconds">Changeover delay (seconds)</Label>
+                    <SecondsInput
+                      id="changeoverDelaySeconds"
                       value={formData.changeoverDelayMs ?? 1000}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          changeoverDelayMs: Math.max(1, parseInt(e.target.value) || 1),
-                        })
-                      }
+                      onChange={(ms) => setFormData({ ...formData, changeoverDelayMs: ms })}
                     />
                   </div>
                 </div>

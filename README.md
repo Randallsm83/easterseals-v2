@@ -100,11 +100,11 @@ Implementation references: `client/src/lib/activeTime.ts (26-79)`, `client/src/p
 
 ### Changeover delay
 
-- Configuration Setup exposes a session-wide enable switch and delay in milliseconds.
+- Configuration Setup exposes a session-wide enable switch and a delay entered in seconds (decimals allowed, so `0.5` is half a second).
 - A reinforcer earned inside the delay window is banked rather than lost, then paid on the next qualifying response on that rewarded input after the window clears.
 - Analytics, CSV export, and the Live Monitor identify changeover-delay withholding.
 
-Implementation references: `client/src/pages/ConfigurationSetup.tsx (589-624)`, `client/src/pages/Session.tsx (315-405)`, `client/src/stores/useSessionStore.ts (137-153)`, `client/src/pages/Analytics.tsx (860-866)`.
+Implementation references: `client/src/pages/ConfigurationSetup.tsx (630-659)`, `client/src/pages/Session.tsx (315-405)`, `client/src/stores/useSessionStore.ts (137-153)`, `client/src/pages/Analytics.tsx (860-866)`.
 
 ### Reward schedule options
 

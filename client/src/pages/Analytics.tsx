@@ -777,7 +777,7 @@ export function Analytics() {
                         </div>
                         <div className={`rounded-lg border border-border/50 p-3 text-center${normalized.changeoverDelayEnabled ? '' : ' opacity-40'}`}>
                           <div className="text-lg font-bold">
-                            {normalized.changeoverDelayEnabled ? `${normalized.changeoverDelayMs ?? 1000} ms` : '—'}
+                            {normalized.changeoverDelayEnabled ? `${(normalized.changeoverDelayMs ?? 1000) / 1000}s` : '—'}
                           </div>
                           <div className="text-xs text-muted-foreground mt-1">Delay Window</div>
                         </div>
