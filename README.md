@@ -222,7 +222,7 @@ Local verification: all 57 browser/API regression tests passed, along with works
 
 ## Latest Release
 
-Production runs [`d923308`](https://github.com/Randallsm83/easterseals-v2/commit/d923308d441de94850a4426d164c9ee59cac4339), released on 2026-11-04 at [es2.randall.codes](https://es2.randall.codes). The [production deployment succeeded](https://github.com/Randallsm83/easterseals-v2/actions/runs/41908744423), and both GitHub and GitLab mirrors match.
+The latest application release is [`d923308`](https://github.com/Randallsm83/easterseals-v2/commit/d923308d441de94850a4426d164c9ee59cac4339), released on 2026-11-04 at [es2.randall.codes](https://es2.randall.codes). The [production deployment succeeded](https://github.com/Randallsm83/easterseals-v2/actions/runs/41908744423), and both GitHub and GitLab mirrors match. Every push to `main` redeploys production from the branch head, so production has been redeployed since. As of 2026-12-04 the commits after `d923308` change documentation and agent tooling only, with nothing under `client/` or `server/`, and the verification below was not repeated for them.
 
 Researcher details now use `/sequence-history/run?runId=...`. This fixed static entry point supports direct open and refresh for runs created after deployment, without enumerating run IDs. Keep the query parameter when sharing results; recreate old detail bookmarks through **Sequence Runs**, because the former per-run paths have no redirect.
 
